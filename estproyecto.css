@@ -1,0 +1,836 @@
+/* =========================================
+   1. VARIABLES Y RESET (GLOBAL)
+   ========================================= */
+:root {
+    --bg-color: #F5F5DC; /* Beige Hueso */
+    --text-color: #1a1a1a; /* Casi negro */
+    --accent-color: #556B2F; /* Verde Militar */
+    --black: #000000;
+    --white: #ffffff;
+    --gray-light: #e8e8dc;
+    --font-main: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-mono: 'Courier New', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* =========================================
+   2. HEADER (NAVEGACIÓN)
+   ========================================= */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: var(--bg-color);
+    border-bottom: 1px solid #ccc;
+    position: sticky;
+    top: 0; z-index: 1000;
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: var(--black);
+}
+
+.site-header nav ul {
+     display: flex;
+      gap: 30px; 
+}
+.site-header nav a {
+    font-size: 0.9rem; 
+    font-weight: 700; 
+    text-transform: uppercase; 
+    transition: color 0.3s;
+}
+.site-header nav a:hover, .site-header nav a.active {
+    color: var(--accent-color);
+}
+
+/* =========================================
+   3. ESTILOS COMUNES
+   ========================================= */
+.section-tag {
+    font-size: 0.8rem; 
+    font-weight: 700; 
+    letter-spacing: 2px;
+    color: var(--accent-color); 
+    display: block; 
+    margin-bottom: 10px;
+}
+.bio-title {
+    font-size: 3.5rem; 
+    font-weight: 900; 
+    text-transform: uppercase; 
+    line-height: 1; 
+    color: var(--black);
+}
+
+/* =========================================
+   4. ESTILOS: INDEX (HISTORIA)
+   ========================================= */
+.hero {
+    position: relative; 
+    min-height: 90vh; 
+    display: flex; 
+    align-items: center;
+    color: var(--bg-color); 
+    overflow: hidden;
+}
+.hero-media { 
+    position: absolute; 
+    top: 0; left: 0; 
+    width: 100%; 
+    height: 100%; 
+    z-index: 0; 
+}
+.hero-bg-image { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+}
+.hero-overlay {
+     position: absolute; 
+     inset: 0; 
+     background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.3)); z-index: 1;
+}
+.hero-content { 
+    position: relative; 
+    z-index: 10; 
+    padding-top: 50px; 
+}
+.hero-title { 
+    font-size: clamp(3.5rem, 8vw, 7rem); 
+    font-weight: 900; 
+    line-height: 0.95; 
+    margin-bottom: 30px; 
+}
+.title-uppercase { 
+    text-transform: uppercase; 
+    letter-spacing: -2px;
+}
+.title-word {
+     display: block;
+}
+.lead-text { 
+    font-size: 1.2rem; 
+    line-height: 1.5; 
+    color: #ddd; 
+}
+
+.history-section { padding: 100px 0; 
+    background-color: var(--bg-color); 
+}
+.timeline { 
+    position: relative; 
+    max-width: 800px; 
+    margin: 0 auto; 
+    padding: 20px 0 20px 20px; 
+}
+.timeline::before { 
+    content: ''; 
+    position: absolute; 
+    top: 0; left: 20px; 
+    height: 100%; width: 4px; 
+    background-color: var(--black);
+}
+.timeline-item { 
+    position: relative; 
+    margin-bottom: 60px; 
+    padding-left: 50px; 
+}
+.timeline-item::before {
+    content: '';
+    position: absolute; 
+    left: -9px; 
+    top: 6px; 
+    width: 18px; 
+    height: 18px;
+    background-color: var(--accent-color); 
+    border: 3px solid var(--black); 
+    border-radius: 50%; 
+    z-index: 2;
+}
+.timeline-year { 
+    font-family: var(--font-mono); 
+    font-weight: 900; 
+    color: var(--accent-color); 
+    display: block; 
+    margin-bottom: 5px; 
+}
+.timeline-content h3 {
+    font-size: 2rem; 
+    text-transform: uppercase; 
+    margin-bottom: 10px; 
+    font-weight: 800; 
+}
+
+.visuals-section { 
+    padding: 80px 0; 
+    background-color: #111; 
+    color: white; 
+}
+.cards-grid { 
+    display: grid; 
+    gap: 20px; 
+    grid-template-columns: 1fr; 
+    margin-top: 40px; 
+}
+@media (min-width: 768px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1200px) { .cards-grid { grid-template-columns: repeat(4, 1fr); } }
+
+.visual-card { position: relative; 
+    height: 400px; display: block; 
+    border: 1px solid #333; 
+    overflow: hidden; 
+}
+.card-bg {
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background-size: cover;
+    background-position: center; 
+    opacity: 0.5; 
+    transition: transform 0.5s;
+}
+.card-overlay { 
+    position: absolute; 
+    inset: 0; 
+    background: linear-gradient(to top, 
+    black, 
+    transparent); 
+}
+.card-content { 
+    position: relative; 
+    z-index: 2; height: 100%; 
+    display: flex; flex-direction: column; 
+    justify-content: flex-end; 
+    padding: 30px; 
+}
+.card-title { 
+    font-size: 1.5rem; 
+    font-weight: 900; 
+    text-transform: uppercase; 
+}
+.visual-card:hover .card-bg { 
+    transform: scale(1.1); 
+    opacity: 0.8; 
+}
+
+/* =========================================
+   5. ESTILOS: DISCOGRAFÍA
+   ========================================= */
+
+.disco-hero {
+    padding: 80px 0 60px 0;
+    background-color: var(--bg-color);
+    border-bottom: 1px solid #ccc;
+}
+
+.albums-section {
+    padding: 80px 0;
+    background-color: var(--bg-color);
+}
+
+.albums-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 50px 30px;
+}
+
+.album-card {
+    display: block;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.album-card:hover {
+    transform: translateY(-10px);
+}
+
+.album-cover {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #ddd;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.album-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s;
+}
+
+.album-card:hover .album-cover img {
+    transform: scale(1.08);
+    filter: brightness(0.8);
+}
+
+.album-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.album-card:hover .album-overlay {
+    opacity: 1;
+}
+
+.play-icon {
+    font-size: 3.5rem;
+    color: var(--white);
+    opacity: 0.9;
+}
+
+.album-year {
+    font-family: var(--font-mono);
+    color: var(--accent-color);
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.album-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 5px;
+    color: var(--black);
+}
+
+.album-genre {
+    font-size: 0.9rem;
+    color: #666;
+    font-style: italic;
+}
+
+/* =========================================
+   6. ESTILOS: MODA (EDITORIAL & CONCEPTO)
+   ========================================= */
+
+/* --- 1. HERO MODIFICADO (Estilo Galería 4 Columnas) --- */
+.fashion-hero {
+    position: relative;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    background-color: #f4f4f4;
+    overflow: hidden;
+}
+
+/* Contenedor de la fila de imágenes */
+.hero-gallery {
+    display: flex;
+    width: 100%;
+    height: 40vh; /* REDUCIDO: Antes 60vh, ahora más pequeño */
+}
+
+/* Cada columna de imagen */
+.hero-col {
+    flex: 1;
+    border-right: 1px solid #ccc;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-col:last-child {
+    border-right: none;
+}
+
+.hero-col img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(100%);
+    transition: filter 0.3s ease;
+}
+
+.hero-col:hover img {
+    filter: grayscale(0%);
+}
+
+/* Barra Negra Inferior */
+.hero-names-bar {
+    background-color: var(--black);
+    color: var(--white);
+    padding: 25px 0;
+    width: 100%;
+    border-top: 1px solid #333;
+}
+
+.names-grid {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 20px;
+}
+
+.name-item {
+    flex: 1;
+    text-align: center;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+/* Ajuste Hero para Móviles */
+@media (max-width: 768px) {
+    .hero-gallery {
+        flex-direction: column;
+        height: auto;
+    }
+    .hero-col {
+        height: 250px; /* También reducido en móvil */
+        border-right: none;
+        border-bottom: 1px solid #ccc;
+    }
+    .hero-names-bar {
+        display: none;
+    }
+}
+
+
+/* --- 2. INTRODUCCIÓN --- */
+.lookbook-section {
+    padding: 100px 0;
+    background-color: #f4f4f4;
+}
+
+.lookbook-intro {
+    text-align: center;
+    margin-bottom: 80px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.lookbook-intro h2 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+}
+
+.lookbook-intro p {
+    font-size: 1.2rem;
+    color: #444;
+    line-height: 1.8;
+}
+
+
+/* --- 3. LISTA VERTICAL / ZIG-ZAG (REPARADO) --- */
+
+.fashion-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 100px;
+    margin-top: 60px;
+}
+
+/* Estilo de la Tarjeta Ancha (Contenedor) */
+.look-card-wide {
+    display: flex;
+    align-items: center; /* Centra verticalmente */
+    justify-content: space-between;
+    gap: 60px;
+    width: 100%;
+}
+
+/* ZIG-ZAG: Invierte el orden en los elementos pares (2, 4) */
+.look-card-wide:nth-child(even) {
+    flex-direction: row-reverse;
+    text-align: right;
+}
+
+/* Imagen (Reducida y ajustada) */
+.look-wide-image {
+    flex: 0 0 45%; /* Ocupa el 45% del ancho (más pequeño que antes) */
+    height: 350px; /* REDUCIDO: Antes 500px */
+    overflow: hidden;
+    border: 1px solid #000;
+}
+
+.look-wide-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease, filter 0.5s ease;
+    filter: grayscale(100%);
+}
+
+.look-card-wide:hover .look-wide-image img {
+    transform: scale(1.05);
+    filter: grayscale(0%);
+}
+
+/* Detalles de Texto */
+.look-wide-details {
+    flex: 1;
+}
+
+.look-season {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #666;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+    display: inline-block;
+}
+
+.look-wide-details h3 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    color: var(--black);
+}
+
+.look-wide-details p {
+    font-size: 1.1rem;
+    color: #444;
+    line-height: 1.7;
+}
+
+/* Padding para el texto en Zig-Zag */
+.look-card-wide:nth-child(even) .look-wide-details {
+    padding-left: 40px;
+}
+.look-card-wide:nth-child(odd) .look-wide-details {
+    padding-right: 40px;
+}
+
+/* Responsive para la lista */
+@media (max-width: 900px) {
+    .look-card-wide, 
+    .look-card-wide:nth-child(even) {
+        flex-direction: column;
+        text-align: left;
+        gap: 30px;
+    }
+
+    .look-wide-image {
+        width: 100%;
+        height: 100%; /* Altura móvil */
+        flex: none;
+    }
+
+    .look-wide-details {
+        padding: 0 !important;
+    }
+    
+    .look-wide-details h3 {
+        font-size: 2rem;
+    }
+}
+
+
+/* --- 4. FORMULARIO --- */
+.newsletter-section {
+    padding: 100px 0;
+    background-color: var(--black);
+    color: var(--white);
+    text-align: center;
+    border-top: 1px solid #333;
+}
+
+.newsletter-box {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.newsletter-title {
+    font-size: 3rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+}
+
+.newsletter-box p {
+    color: #999;
+    margin-bottom: 30px;
+    font-size: 1rem;
+}
+
+.ye-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 15px 20px;
+    background-color: transparent;
+    border: 2px solid #333;
+    color: var(--white);
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    border-radius: 0;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--white);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.btn-submit {
+    padding: 15px;
+    background-color: var(--white);
+    color: var(--black);
+    border: 2px solid var(--white);
+    font-weight: 900;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-submit:hover {
+    background-color: transparent;
+    color: var(--white);
+    letter-spacing: 2px;
+}
+
+.small-print {
+    font-size: 0.7rem !important;
+    margin-top: 20px;
+    opacity: 0.5;
+}
+
+/* =========================================
+   7. ESTILOS: TOUR (NUEVO)
+   ========================================= */
+
+.tour-hero {
+    position: relative;
+    height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--white);
+    overflow: hidden;
+}
+
+.tour-archive {
+    padding: 80px 0;
+    background-color: var(--bg-color);
+}
+
+/* Layout de Item de Tour (Imagen + Texto) */
+.tour-item {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-bottom: 100px;
+    align-items: center;
+}
+
+.tour-image {
+    width: 100%;
+    max-height: 500px;
+    overflow: hidden;
+    position: relative;
+    border: 2px solid var(--black);
+}
+
+.tour-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+    filter: grayscale(100%);
+}
+
+.tour-item:hover .tour-image img {
+    transform: scale(1.05);
+    filter: grayscale(0%);
+}
+
+.tour-date {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background-color: var(--accent-color);
+    color: var(--white);
+    padding: 10px 20px;
+    font-family: var(--font-mono);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.tour-info {
+    max-width: 600px;
+    text-align: center;
+}
+
+.tour-info h3 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    line-height: 1;
+}
+
+.venue-type {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 5px 10px;
+    border: 1px solid var(--black);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+/* En pantallas grandes, alternamos imagen izquierda/derecha */
+@media (min-width: 900px) {
+    .tour-item {
+        flex-direction: row;
+        text-align: left;
+        gap: 60px;
+    }
+
+    .tour-item.item-reversed {
+        flex-direction: row-reverse;
+        text-align: right;
+    }
+
+    .tour-image {
+        flex: 1;
+        height: 400px;
+    }
+
+    .tour-info {
+        flex: 1;
+        text-align: left;
+    }
+
+    .tour-item.item-reversed .tour-info {
+        text-align: right;
+    }
+}
+
+.tour-next {
+    padding: 100px 0;
+    background-color: var(--black);
+    color: var(--white);
+    text-align: center;
+}
+
+.tour-next h2 {
+    font-size: 3rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+/* =========================================
+   8. FOOTER & RESPONSIVE FINAL
+   ========================================= */
+
+footer {
+    background-color: var(--black);
+    color: var(--white);
+    padding: 40px;
+    text-align: center;
+    margin-top: auto;
+    border-top: 1px solid #333;
+}
+
+footer p {
+    opacity: 0.7;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .site-header {
+        padding: 15px 20px;
+    }
+
+    .site-header nav a {
+        font-size: 0.75rem;
+    }
+
+    .bio-title,
+    .hero-title,
+    .fashion-title,
+    .newsletter-title {
+        font-size: 2.5rem;
+    }
+
+    /* Ajustes móviles para Tour */
+    .tour-item {
+        margin-bottom: 60px;
+    }
+
+    .tour-info h3 {
+        font-size: 2rem;
+    }
+
+    .albums-grid {
+        gap: 40px;
+    }
+
+    .timeline {
+        padding-left: 10px;
+    }
+
+    .timeline::before {
+        left: 10px;
+    }
+
+    .timeline-item {
+        padding-left: 35px;
+    }
+
+    .timeline-item::before {
+        left: -9px;
+    }
+}
